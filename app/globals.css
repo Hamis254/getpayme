@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+/* Colours follow payme_app/lib/core/theme/app_colors.dart so the site and the app match. */
+@theme {
+  --color-brand: #345b79; /* AppColors.primaryDark: passes AA with white text */
+  --color-brand-light: #4a7a9d; /* AppColors.primary: decoration only, not body text */
+  --color-accent: #993c1d; /* AppColors.accentTerracottaDark */
+  --color-accent-soft: #b5674a; /* AppColors.accentTerracotta: logo and highlights */
+  --color-canvas: #f6f4f0; /* AppColors.background */
+  --color-ink: #2e2c29; /* AppColors.textPrimary */
+  --color-muted: #6b6862; /* AppColors.textSecondary: 5.4:1 on white */
+  --color-line: #dedad2; /* AppColors.border */
+  --color-card-line: #e8dcd2; /* AppColors.cardBorder */
+  --color-star: #b98354; /* AppColors.amber */
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Subtle reveal, disabled for anyone who asks the system for less motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal {
+  animation: rise 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    animation: none;
+  }
+}
