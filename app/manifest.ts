@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "PayMe: stock and sales for shops in Kenya",
-    short_name: "PayMe",
+    name: "PayMe POS Kenya: stock and sales for shops",
+    short_name: "PayMe POS",
     description: "Stock, sales and M-Pesa for shops and small businesses in Kenya.",
     start_url: "/",
     display: "standalone",

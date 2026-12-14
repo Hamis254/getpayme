@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { JsonLd } from "@/components/json-ld";
 import { SITE } from "@/lib/site";
+import { websiteSchema } from "@/lib/schema";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -16,24 +17,24 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "PayMe: stock and sales app for shops in Kenya",
-    template: "%s | PayMe",
+    default: "PayMe POS Kenya: stock, sales and M-Pesa app for shops",
+    template: "%s | PayMe POS Kenya",
   },
   description: SITE.description,
-  applicationName: "PayMe",
-  keywords: ["payme kenya", "payme by protopulse", "stock and sales app kenya", "payme apk download", "M-Pesa shop app", "point of sale kenya"],
+  applicationName: "PayMe POS Kenya",
+  keywords: ["payme pos kenya", "payme pos", "payme kenya", "payme by protopulse", "stock and sales app kenya", "payme apk download", "M-Pesa shop app", "point of sale kenya"],
   authors: [{ name: SITE.company, url: SITE.companyUrl }],
   alternates: { canonical: "/" },
   icons: { icon: "/icon.png", apple: "/icon.png" },
   openGraph: {
     type: "website",
-    siteName: "PayMe",
+    siteName: "PayMe POS Kenya",
     locale: "en_KE",
     url: "/",
-    title: "PayMe: stock and sales app for shops in Kenya",
+    title: "PayMe POS Kenya: stock, sales and M-Pesa app for shops",
     description: SITE.description,
   },
-  twitter: { card: "summary_large_image", title: "PayMe: stock and sales app for shops in Kenya", description: SITE.description },
+  twitter: { card: "summary_large_image", title: "PayMe POS Kenya: stock, sales and M-Pesa app for shops", description: SITE.description },
   robots: { index: true, follow: true },
 };
 
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <JsonLd data={organization} />
+        <JsonLd data={websiteSchema} />
         <SiteHeader />
         <main id="main" className="flex-1">
           {children}
