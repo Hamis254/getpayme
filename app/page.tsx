@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PhoneMockup } from "@/components/phone-mockup";
 import { Stars } from "@/components/stars";
@@ -5,7 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getLatestRelease, getReviews } from "@/lib/api";
 import { formatDate, formatMegabytes } from "@/lib/format";
 import { SITE } from "@/lib/site";
-import { appSchema } from "@/lib/schema";
+import { appSchema, SCREENSHOTS } from "@/lib/schema";
 
 export const revalidate = 300;
 
@@ -86,6 +87,23 @@ export default async function HomePage() {
         <p className="mt-8">
           <Link href="/features" className="font-semibold text-brand underline underline-offset-4">See every feature in detail</Link>
         </p>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 pb-20">
+        <h2 className="text-3xl font-bold text-ink">See PayMe in action</h2>
+        <div className="mt-8 flex gap-4 overflow-x-auto snap-x">
+          {SCREENSHOTS.map(s => (
+            <Image
+              key={s.file}
+              src={`/screenshots/${s.file}`}
+              alt={s.caption}
+              width={270}
+              height={575}
+              className="shrink-0 snap-start rounded-2xl border border-card-line"
+              loading="lazy"
+            />
+          ))}
+        </div>
       </section>
 
       {/* How it works */}
