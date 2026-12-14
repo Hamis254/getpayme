@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "PayMe: stock and sales app for shops in Kenya";
+export const alt = "PayMe POS Kenya: stock, sales and M-Pesa app for shops";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

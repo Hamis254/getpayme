@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/json-ld";
 import { getLatestRelease, getReviews } from "@/lib/api";
 import { formatDate, formatMegabytes } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { appSchema } from "@/lib/schema";
 
 export const revalidate = 300;
 
@@ -31,39 +32,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "MobileApplication",
-          name: "PayMe",
-          operatingSystem: "ANDROID",
-          applicationCategory: "BusinessApplication",
-          description: SITE.description,
-          url: SITE.url,
-          publisher: { "@type": "Organization", name: SITE.company, url: SITE.companyUrl },
-          ...(release
-            ? {
-                softwareVersion: release.version_name,
-                ...(release.size_bytes ? { fileSize: `${release.size_bytes}` } : {}),
-                ...(release.published_at ? { datePublished: release.published_at } : {}),
-                downloadUrl: `${SITE.url}/download/payme.apk`,
-              }
-            : {}),
-          offers: { "@type": "Offer", price: "0", priceCurrency: "KES" },
-          ...(count > 0 && reviews
-            ? {
-                aggregateRating: { "@type": "AggregateRating", ratingValue: reviews.summary.average, reviewCount: count, bestRating: 5, worstRating: 1 },
-                review: reviews.reviews.map(r => ({
-                  "@type": "Review",
-                  author: { "@type": "Person", name: r.name },
-                  reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-                  reviewBody: r.comment ?? undefined,
-                  datePublished: r.created_at,
-                })),
-              }
-            : {}),
-        }}
-      />
+      <JsonLd data={appSchema(release, reviews)} />
 
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:grid-cols-2 md:pt-20">

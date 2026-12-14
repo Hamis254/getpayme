@@ -5,7 +5,7 @@ import { Stars } from "@/components/stars";
 import { JsonLd } from "@/components/json-ld";
 import { getReviews } from "@/lib/api";
 import { formatDate, formatRating } from "@/lib/format";
-import { SITE } from "@/lib/site";
+import { appSchema } from "@/lib/schema";
 
 export const revalidate = 300;
 
@@ -29,26 +29,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      {data && count > 0 && (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            name: "PayMe",
-            operatingSystem: "ANDROID",
-            applicationCategory: "BusinessApplication",
-            url: `${SITE.url}/reviews`,
-            aggregateRating: { "@type": "AggregateRating", ratingValue: data.summary.average, reviewCount: count, bestRating: 5, worstRating: 1 },
-            review: data.reviews.map(r => ({
-              "@type": "Review",
-              author: { "@type": "Person", name: r.name },
-              reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-              reviewBody: r.comment ?? undefined,
-              datePublished: r.created_at,
-            })),
-          }}
-        />
-      )}
+      <JsonLd data={appSchema(null, data)} />
 
       <PageIntro eyebrow="Reviews" title="What shop owners say about PayMe">
         <p>Reviews are written inside the PayMe app by shop owners who use it. We show every published review.</p>

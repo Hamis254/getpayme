@@ -3,6 +3,7 @@
 
 export const SITE = {
   name: "PayMe",
+  appName: "PayMe POS Kenya",
   company: "ProtoPulse Technologies",
   companyUrl: "https://protopulsetechnologies.co.ke",
   url: (process.env.SITE_URL || "https://get.protopulsetechnologies.co.ke").replace(/\/+$/, ""),

@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { InAppBrowserNotice } from "@/components/in-app-browser-notice";
 import { JsonLd } from "@/components/json-ld";
-import { getLatestRelease } from "@/lib/api";
+import { getLatestRelease, getReviews } from "@/lib/api";
 import { formatDate, formatMegabytes } from "@/lib/format";
 import { SITE } from "@/lib/site";
+import { appSchema } from "@/lib/schema";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Download PayMe APK for Android",
+  title: "Download PayMe POS Kenya APK for Android",
   description:
     "Download the PayMe Android app (APK) for stock, sales and M-Pesa. See the latest version, what is new, and how to install it safely.",
   alternates: { canonical: "/download" },
@@ -35,30 +36,14 @@ const STEPS = [
 ];
 
 export default async function DownloadPage() {
-  const release = await getLatestRelease();
+  const [release, reviews] = await Promise.all([getLatestRelease(), getReviews(3, 0)]);
   const size = formatMegabytes(release?.size_bytes);
   const released = formatDate(release?.published_at);
   const notes = release?.release_notes?.split(/\r?\n/).map(l => l.trim()).filter(Boolean) ?? [];
 
   return (
     <>
-      {release && (
-        <JsonLd
-          data={{
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            name: "PayMe",
-            operatingSystem: "ANDROID",
-            applicationCategory: "BusinessApplication",
-            softwareVersion: release.version_name,
-            ...(release.size_bytes ? { fileSize: `${release.size_bytes}` } : {}),
-            ...(release.published_at ? { datePublished: release.published_at } : {}),
-            downloadUrl: `${SITE.url}/download/payme.apk`,
-            offers: { "@type": "Offer", price: "0", priceCurrency: "KES" },
-            publisher: { "@type": "Organization", name: SITE.company, url: SITE.companyUrl },
-          }}
-        />
-      )}
+      <JsonLd data={appSchema(release, reviews)} />
 
       <section className="mx-auto max-w-4xl px-5 pb-10 pt-14">
         <p className="text-sm font-semibold uppercase tracking-wide text-accent">Android</p>
